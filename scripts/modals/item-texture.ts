@@ -3,7 +3,8 @@ import { UNKNOWN_TEXTURE } from "../ui/shared-textures";
 
 type ItemIdWithKnownNumericalId = keyof typeof itemNumericalIds;
 
-const VANILLA_MAX_ID_WITHOUT_MODIFICATION = 256;
+export const VANILLA_MAX_ID_WITHOUT_MODIFICATION = 849;
+export const MAX_CUSTOM_ITEM_SHIFT = 2418 - VANILLA_MAX_ID_WITHOUT_MODIFICATION;
 
 /**
  * translates an item id string to a renderable value
@@ -33,7 +34,8 @@ export function getItemTexture(
       );
     }
 
-    const encoded = id + (id <= VANILLA_MAX_ID_WITHOUT_MODIFICATION ? 0 : customItemCount) * 65536;
+    const encoded =
+      id + (id <= VANILLA_MAX_ID_WITHOUT_MODIFICATION ? 0 : Math.min(customItemCount, MAX_CUSTOM_ITEM_SHIFT)) * 65536;
 
     return encoded;
   }

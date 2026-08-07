@@ -6,55 +6,6 @@ This document contains technical details for developers who want to work with or
 
 Texture Debug is a Minecraft Bedrock add-on for debugging textures. It provides in-game utilities for inspecting texture IDs, item visualizations, and testing add-on configurations.
 
-## Tech Stack
-
-- **TypeScript** - Primary language
-- **tsyringe** - Dependency injection
-- **@minecraft/server** - Minecraft Bedrock API (v2.8.0)
-- **@minecraft/server-ui** - Minecraft UI forms API (v2.1.0)
-- **@minecraft/vanilla-data** - Minecraft vanilla data (v1.26.30)
-- **Vitest** - Testing framework
-- **Just Scripts** - Build tooling
-- **esbuild** - Bundling
-
-## Project Structure
-
-```
-texture_debug/
-├── behavior_packs/          # Minecraft behavior pack files
-│   └── texture-debug/
-│       ├── manifest.json    # Behavior pack manifest
-│       └── pack_icon.png   # Pack icon
-├── resource_packs/          # Minecraft resource pack files
-│   └── texture-debug/
-│       ├── manifest.json    # Resource pack manifest
-│       ├── textures/        # Texture files
-│       └── ui/             # UI definitions
-├── scripts/                 # TypeScript source code
-│   ├── debug/              # Debug utilities and registration
-│   ├── modals/             # UI modal implementations
-│   │   ├── custom-data-form/
-│   │   ├── texture-ids-modal.ts
-│   │   ├── texture-ids-settings.modal.ts
-│   │   └── item-texture.ts
-│   ├── shared/             # Shared utilities and services
-│   │   ├── logging/        # Logger and log settings
-│   │   ├── storage.ts      # World storage wrapper
-│   │   ├── global-tokens.ts # Dependency injection tokens
-│   │   └── ...
-│   ├── system/             # Core add-on system
-│   │   ├── texture-debug.add-on.ts
-│   │   ├── command-manager.ts
-│   │   └── debug-commands/
-│   ├── ui/                 # UI components and tokens
-│   ├── data/               # Static data files
-│   └── main.ts             # Entry point
-├── dist/                   # Compiled output
-├── docs/                   # Documentation and images
-├── just.config.ts          # Build configuration
-└── package.json
-```
-
 ## Architecture
 
 ### Dependency Injection

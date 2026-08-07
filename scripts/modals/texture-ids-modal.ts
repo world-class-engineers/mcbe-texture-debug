@@ -9,7 +9,7 @@ import {
 import { TextureDebugLogger } from "../shared/logging/logger";
 import itemNumericalIds from "./item-numerical-ids.json";
 import itemNumericalIdsWithToggle from "./item-numerical-ids.toggle.json";
-import { getItemTexture } from "./item-texture";
+import { getItemTexture, MAX_CUSTOM_ITEM_SHIFT, VANILLA_MAX_ID_WITHOUT_MODIFICATION } from "./item-texture";
 import { CollectionBrowserFormData } from "./custom-data-form/custom-data-form";
 import { TextureIdsSettingsModal } from "./texture-ids-settings.modal";
 import { TextureIdsSettingsService } from "./texture-ids-settings.service";
@@ -43,10 +43,15 @@ export class TextureIdsModal {
     this.textureCache.clear();
   }
 
-  private lookupItem(id: number, ids: Record<string, number>) {
+  private lookupItem(id: number | undefined, ids: Record<string, number>) {
+    if (!id) {
+      return null;
+    }
+
     if (this.textureCache.has(id)) {
       return this.textureCache.get(id);
     }
+
     const item = Object.entries(ids).find((e) => e[1] === id);
     if (item) {
       this.textureCache.set(id, item[0]);
@@ -115,10 +120,17 @@ export class TextureIdsModal {
 
     const pageStartIndex = this.currentPage * MAX_ITEMS_PER_PAGE;
     const pageIds = allIds.slice(pageStartIndex, pageStartIndex + MAX_ITEMS_PER_PAGE);
+    const customItemShift = Math.min(customItemCount, MAX_CUSTOM_ITEM_SHIFT);
+    const maxVanillaId = Math.max(...Object.values(itemNumericalIdsWithToggle));
 
     for (const id of pageIds) {
       const textureValue = id * 65536;
-      const unmodifiedId = id < 256 ? id : id - customItemCount;
+      let unmodifiedId: number | undefined = undefined;
+      if (id <= VANILLA_MAX_ID_WITHOUT_MODIFICATION) {
+        unmodifiedId = id;
+      } else if (id > VANILLA_MAX_ID_WITHOUT_MODIFICATION + customItemShift && id <= maxVanillaId + customItemShift) {
+        unmodifiedId = id - customItemShift;
+      }
       const knownItem = this.lookupItem(unmodifiedId, itemIds);
 
       let displayName: string;

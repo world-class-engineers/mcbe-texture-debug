@@ -23,6 +23,7 @@ import {
   ObservableString,
   MessageFormData,
 } from "@minecraft/server-ui";
+import "./debug";
 
 const addonContainer = container.createChildContainer();
 addonContainer.registerInstance(TEXTURE_DEBUG_CONTAINER_TOKEN, addonContainer);

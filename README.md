@@ -11,8 +11,8 @@ When creating add-ons that display item textures (like custom UIs, collection br
 Minecraft assigns runtime IDs to items dynamically, and when multiple add-ons are active:
 
 - Custom items get interleaved into the ID list, pushing vanilla item IDs around
-- IDs above 256 get displaced by custom items
-- Some vanilla items have stable negative IDs (like sulfur blocks at about -1125), but vanilla IDs above 256 get pushed around by custom items
+- IDs above 849 get displaced by custom items
+- Some vanilla items have stable negative IDs (like sulfur blocks at about -1125), but vanilla IDs above 849 get pushed around by custom items
 - There's no reliable API to calculate the offset or interleaving pattern - you have to experimentally determine it
 
 On top of this, existing documentation is incomplete and unreliable:
