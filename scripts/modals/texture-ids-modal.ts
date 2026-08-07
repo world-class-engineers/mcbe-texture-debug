@@ -8,6 +8,7 @@ import {
 } from "../shared/global-tokens";
 import { TextureDebugLogger } from "../shared/logging/logger";
 import itemNumericalIds from "./item-numerical-ids.json";
+import itemNumericalIdsWithToggle from "./item-numerical-ids.toggle.json";
 import { getItemTexture } from "./item-texture";
 import { CollectionBrowserFormData } from "./custom-data-form/custom-data-form";
 import { TextureIdsSettingsModal } from "./texture-ids-settings.modal";
@@ -42,11 +43,11 @@ export class TextureIdsModal {
     this.textureCache.clear();
   }
 
-  private lookupItem(id: number) {
+  private lookupItem(id: number, ids: Record<string, number>) {
     if (this.textureCache.has(id)) {
       return this.textureCache.get(id);
     }
-    const item = Object.entries(itemNumericalIds).find((e) => e[1] === id);
+    const item = Object.entries(ids).find((e) => e[1] === id);
     if (item) {
       this.textureCache.set(id, item[0]);
       return item[0];
@@ -71,6 +72,10 @@ export class TextureIdsModal {
     if (minId > maxId) [minId, maxId] = [maxId, minId];
 
     this.invalidateCache();
+
+    const itemIds = this.settingsService.getUpcomingVersionToggleEnabled()
+      ? itemNumericalIdsWithToggle
+      : itemNumericalIds;
 
     const allIds: number[] = [];
     for (let id = minId; id <= maxId; id++) {
@@ -109,7 +114,7 @@ export class TextureIdsModal {
     for (const id of pageIds) {
       const textureValue = id * 65536;
       const unmodifiedId = id < 256 ? id : id - customItemCount;
-      const knownItem = this.lookupItem(unmodifiedId);
+      const knownItem = this.lookupItem(unmodifiedId, itemIds);
 
       let displayName: string;
       let descLines: string[];

@@ -16,6 +16,7 @@ export class TextureIdsSettingsModal {
     const currentCount = this.settings.getCustomItemCount();
     const currentMinId = this.settings.getMinId();
     const currentMaxId = this.settings.getMaxId();
+    const currentUpcomingVersionToggle = this.settings.getUpcomingVersionToggleEnabled();
 
     const customItemCount = new this.ddui.ObservableString(String(currentCount), {
       clientWritable: true,
@@ -26,6 +27,10 @@ export class TextureIdsSettingsModal {
     });
 
     const maxId = new this.ddui.ObservableString(String(currentMaxId), {
+      clientWritable: true,
+    });
+
+    const upcomingVersionToggle = new this.ddui.ObservableBoolean(currentUpcomingVersionToggle, {
       clientWritable: true,
     });
 
@@ -42,6 +47,12 @@ export class TextureIdsSettingsModal {
       .textField("Max ID", maxId, {
         description:
           "max vanilla id as of 26.32 is 845. Vanilla IDs > 256 are shifted more positive by custom items in loaded add-ons.",
+      })
+      .spacer()
+      .header("Upcoming Version")
+      .toggle("Upcoming Version Toggle Enabled", upcomingVersionToggle, {
+        description:
+          "When enabled, upcoming-version items (red_shrub, shelf_mushroom) occupy their own ID slots and shift all later item IDs up.",
       });
 
     try {
@@ -52,6 +63,7 @@ export class TextureIdsSettingsModal {
       this.settings.setCustomItemCount(newCount);
       this.settings.setMinId(newMinId);
       this.settings.setMaxId(newMaxId);
+      this.settings.setUpcomingVersionToggleEnabled(upcomingVersionToggle.getData());
     } catch (e) {
       this.logger.debug(e);
     }
