@@ -57,6 +57,11 @@ export class TextureIdsModal {
 
   async show(player: Player) {
     const all = this.itemTypes.getAll();
+
+    const known = new Set([...Object.keys(itemNumericalIds), ...Object.keys(itemNumericalIdsWithToggle)]);
+    const missing = all.filter((a) => !known.has(a.id)).map((i) => i.id);
+    this.logger.log("these item types exist but are not mapped to a texture id", JSON.stringify(missing));
+
     const customItems = all.filter((i) => !i.id.startsWith("minecraft:"));
 
     let customItemCount = this.settingsService.getCustomItemCount();
