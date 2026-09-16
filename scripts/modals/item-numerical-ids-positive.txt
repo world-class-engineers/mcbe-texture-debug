@@ -604,6 +604,8 @@ honeycomb
 honey_bottle
 ominous_bottle
 board
+§---UNUSED---§
+portfolio
 camera_block
 compound
 ice_bomb
@@ -847,8 +849,8 @@ dye
 banner_pattern
 spawn_egg
 end_crystal
-red_shrub ***TOGGLE***
-shelf_mushroom ***TOGGLE***
+red_shrub
+shelf_mushroom
 copper_spear
 diamond_spear
 golden_spear

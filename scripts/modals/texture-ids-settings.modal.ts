@@ -4,7 +4,7 @@ import { DDUI, TEXTURE_DEBUG_DDUI_TOKEN } from "../ui/ui.tokens";
 import { TextureDebugLogger } from "../shared/logging/logger";
 import { TextureIdsSettingsService } from "./texture-ids-settings.service";
 import { VANILLA_MAX_ID_WITHOUT_MODIFICATION } from "./item-texture";
-import ids from "./item-numerical-ids.toggle.json";
+import ids from "./item-numerical-ids.json";
 import { TEXTURE_DEBUG_ITEM_TYPES_TOKEN } from "../shared/global-tokens";
 
 @scoped(Lifecycle.ContainerScoped)
@@ -20,7 +20,6 @@ export class TextureIdsSettingsModal {
     const currentCount = this.settings.getCustomItemCount();
     const currentMinId = this.settings.getMinId();
     const currentMaxId = this.settings.getMaxId();
-    const currentUpcomingVersionToggle = this.settings.getUpcomingVersionToggleEnabled();
 
     const customItemCount = new this.ddui.ObservableString(String(currentCount), {
       clientWritable: true,
@@ -31,10 +30,6 @@ export class TextureIdsSettingsModal {
     });
 
     const maxId = new this.ddui.ObservableString(String(currentMaxId), {
-      clientWritable: true,
-    });
-
-    const upcomingVersionToggle = new this.ddui.ObservableBoolean(currentUpcomingVersionToggle, {
       clientWritable: true,
     });
 
@@ -53,12 +48,6 @@ export class TextureIdsSettingsModal {
       })
       .textField("Max ID", maxId, {
         description: `max vanilla id is ${detectedMaxId}. Vanilla IDs > ${VANILLA_MAX_ID_WITHOUT_MODIFICATION} are shifted more positive by custom items in loaded add-ons.`,
-      })
-      .spacer()
-      .header("Upcoming Version")
-      .toggle("Upcoming Version Toggle Enabled", upcomingVersionToggle, {
-        description:
-          "When enabled, upcoming-version items (red_shrub, shelf_mushroom) occupy their own ID slots as if they were custom add-on items and shift all later item IDs up.",
       });
 
     try {
@@ -69,7 +58,6 @@ export class TextureIdsSettingsModal {
       this.settings.setCustomItemCount(newCount);
       this.settings.setMinId(newMinId);
       this.settings.setMaxId(newMaxId);
-      this.settings.setUpcomingVersionToggleEnabled(upcomingVersionToggle.getData());
     } catch (e) {
       this.logger.debug(e);
     }

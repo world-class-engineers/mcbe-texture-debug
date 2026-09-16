@@ -3,14 +3,14 @@ import { UNKNOWN_TEXTURE } from "../ui/shared-textures";
 
 type ItemIdWithKnownNumericalId = keyof typeof itemNumericalIds;
 
-export const VANILLA_MAX_ID_WITHOUT_MODIFICATION = 849;
+export const VANILLA_MAX_ID_WITHOUT_MODIFICATION = 851;
 export const MAX_CUSTOM_ITEM_SHIFT = 2418 - VANILLA_MAX_ID_WITHOUT_MODIFICATION;
 
 /**
  * translates an item id string to a renderable value
  * @param itemId the `minecraft:some_id` id string
  * @param customItemCount number of custom items, used for encoding item IDs > 255
- * @param ids the item-numerical-ids mapping to use; pass the toggle version when upcoming-version items are enabled
+ * @param ids the item-numerical-ids mapping to use
  * @returns
  *   - the unknown texture value if the item id namespace is not 'minecraft:'
  *   - the texture path if there is a texture override defined for the item id

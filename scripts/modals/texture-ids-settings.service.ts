@@ -5,7 +5,6 @@ import { TextureDebugLogger } from "../shared/logging/logger";
 const CUSTOM_ITEM_COUNT_KEY = "texture_debug:custom_item_count";
 const MIN_ID_KEY = "texture_debug:min_id";
 const MAX_ID_KEY = "texture_debug:max_id";
-const UPCOMING_VERSION_TOGGLE_KEY = "texture_debug:upcoming_version_toggle";
 
 const DEFAULT_MIN_ID = -1500;
 const DEFAULT_MAX_ID = 1500;
@@ -45,13 +44,5 @@ export class TextureIdsSettingsService {
 
   setMaxId(id: number): void {
     this.worldStorage.set(MAX_ID_KEY, id);
-  }
-
-  getUpcomingVersionToggleEnabled(): boolean {
-    return this.worldStorage.get<boolean>(UPCOMING_VERSION_TOGGLE_KEY) ?? false;
-  }
-
-  setUpcomingVersionToggleEnabled(enabled: boolean): void {
-    this.worldStorage.set(UPCOMING_VERSION_TOGGLE_KEY, enabled);
   }
 }

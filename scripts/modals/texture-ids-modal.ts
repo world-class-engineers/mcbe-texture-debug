@@ -8,7 +8,6 @@ import {
 } from "../shared/global-tokens";
 import { TextureDebugLogger } from "../shared/logging/logger";
 import itemNumericalIds from "./item-numerical-ids.json";
-import itemNumericalIdsWithToggle from "./item-numerical-ids.toggle.json";
 import { getItemTexture, MAX_CUSTOM_ITEM_SHIFT, VANILLA_MAX_ID_WITHOUT_MODIFICATION } from "./item-texture";
 import { CollectionBrowserFormData } from "./custom-data-form/custom-data-form";
 import { TextureIdsSettingsModal } from "./texture-ids-settings.modal";
@@ -63,7 +62,7 @@ export class TextureIdsModal {
   async show(player: Player) {
     const all = this.itemTypes.getAll();
 
-    const known = new Set([...Object.keys(itemNumericalIds), ...Object.keys(itemNumericalIdsWithToggle)]);
+    const known = new Set(Object.keys(itemNumericalIds));
     const missing = all.filter((a) => !known.has(a.id)).map((i) => i.id);
     this.logger.log("these item types exist but are not mapped to a texture id", JSON.stringify(missing));
 
@@ -83,9 +82,7 @@ export class TextureIdsModal {
 
     this.invalidateCache();
 
-    const itemIds = this.settingsService.getUpcomingVersionToggleEnabled()
-      ? itemNumericalIdsWithToggle
-      : itemNumericalIds;
+    const itemIds = itemNumericalIds;
 
     const allIds: number[] = [];
     for (let id = minId; id <= maxId; id++) {
@@ -121,7 +118,7 @@ export class TextureIdsModal {
     const pageStartIndex = this.currentPage * MAX_ITEMS_PER_PAGE;
     const pageIds = allIds.slice(pageStartIndex, pageStartIndex + MAX_ITEMS_PER_PAGE);
     const customItemShift = Math.min(customItemCount, MAX_CUSTOM_ITEM_SHIFT);
-    const maxVanillaId = Math.max(...Object.values(itemNumericalIdsWithToggle));
+    const maxVanillaId = Math.max(...Object.values(itemNumericalIds));
 
     for (const id of pageIds) {
       const textureValue = id * 65536;
