@@ -66,8 +66,9 @@ task("stamp", () => {
     bpManifest.header.name = `${displayName} v${projectVersion}`;
     bpManifest.header.version = versionArray;
     // currently all modules for the behavior pack are internal, so we stamp all
-    // but we DON'T stamp dependencies since they are external
+    // but we DON'T stamp external dependencies
     bpManifest.modules.forEach((m: any) => (m.version = versionArray));
+    bpManifest.dependencies.filter((d: any) => !!d.uuid).forEach((d) => (d.version = versionArray));
     console.log("stamped behavior pack manifest", JSON.stringify(bpManifest));
     fs.writeFileSync(bpManifestPath, JSON.stringify(bpManifest, null, 2));
   })();
